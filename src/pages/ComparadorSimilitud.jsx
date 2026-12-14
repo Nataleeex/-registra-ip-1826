@@ -50,6 +50,13 @@ function ComparadorSimilitud() {
             <p><strong>Autor:</strong> {obra.autor || "No especificado"}</p>
             <p><strong>Categoría:</strong> {obra.categoria || "No especificada"}</p>
             <p><strong>Folio:</strong> {obra.folio}</p>
+            <p><strong>Archivo:</strong> {obra.archivo || "No especificado"}</p>
+            <p>
+                <strong>Fecha de registro:</strong>{" "}
+                {obra.fechaRegistro
+                    ? new Date(obra.fechaRegistro).toLocaleDateString("es-MX")
+                    : "No disponible"}
+            </p>
             <p className="comparador-descripcion">
                 <strong>Descripción:</strong> {obra.descripcion || "Sin descripción"}
             </p>
