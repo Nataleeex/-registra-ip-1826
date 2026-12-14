@@ -101,7 +101,7 @@
     overflow-wrap: anywhere;
 }
 
-.comparacion-descripcion {
+.comparador-descripcion {
     color: var(--color-text-light, #555);
 }
 
