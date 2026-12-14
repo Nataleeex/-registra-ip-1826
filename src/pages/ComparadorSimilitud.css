@@ -122,7 +122,7 @@
     font-variant-numeric: tabular-nums;
 }
 
-.similitud-centro > span {
+.comparacion-centro > span {
     font-size: 0.8rem;
     color: var(--color-text-light, #666);
 }
