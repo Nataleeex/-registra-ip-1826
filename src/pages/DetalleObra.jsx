@@ -98,6 +98,24 @@ function DetalleObra() {
 
         <button
           type="button"
+          onClick={() => navigate(`/comparador-similitud/${obra.folio}`)}
+          style={{
+            display: "block",
+            width: "100%",
+            marginTop: "12px",
+            padding: "12px",
+            backgroundColor: "#601826",
+            color: "#ffffff",
+            border: "none",
+            borderRadius: "6px",
+            fontWeight: "bold"
+          }}
+        >
+          Comparar similitud con otras obras
+        </button>
+
+        <button
+          type="button"
           onClick={() => generarCertificado(obra)}
         >
           Descargar certificado PDF
