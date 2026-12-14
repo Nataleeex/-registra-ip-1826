@@ -49,6 +49,11 @@ function App() {
               element={<Galeria />}
             />
 
+            <Route
+              path="/comparador-similitud/:folio"
+              element={<ComparadorSimilitud />}
+            />
+
           </Route>
 
           {/* Redirección de rutas inexistentes */}
