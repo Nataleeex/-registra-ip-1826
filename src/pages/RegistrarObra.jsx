@@ -61,7 +61,7 @@ function RegistrarObra() {
 
             // Consultar las obras existentes
             const respuestaObras = await fetch(
-                "http://localhost:4000/obras"
+                "https://registra-ip-server-1826.onrender.com/obras"
             );
 
             if (!respuestaObras.ok) {
@@ -94,7 +94,7 @@ function RegistrarObra() {
 
             // Enviar los datos al servidor
             const respuesta = await fetch(
-                "http://localhost:4000/obras",
+                "https://registra-ip-server-1826.onrender.com/obras",
                 {
                     method: "POST",
                     body: formulario
