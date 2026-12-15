@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useState } from "react";
+import "./CentroNotificaciones.css";
 
 function CentroNotificaciones({ correo }) {
   const [notificaciones, setNotificaciones] = useState([]);
