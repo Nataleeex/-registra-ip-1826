@@ -172,9 +172,27 @@ function ComparadorSimilitud() {
                                             <button
                                                 className="comparador-reporte"
                                                 type="button"
-                                                onClick={() => window.alert(
-                                                    `La conexión con el formulario de reporte de casos se incorporará en la Práctica 7.\n\nObra original: ${obraOriginal.folio}\nObra coincidente: ${obra.folio}`
-                                                )}
+                                                onClick={async () => {
+                                                    try {
+                                                        const respuesta = await fetch("http://localhost:4000/casos", {
+                                                            method: "POST",
+                                                            headers: { "Content-Type": "application/json" },
+                                                            body: JSON.stringify({
+                                                                folioObraOriginal: obraOriginal.folio,
+                                                                folioObraSospechosa: obra.folio,
+                                                                porcentajeSimilitud: obra.similitud
+                                                            })
+                                                        });
+                                                        const resultado = await respuesta.json();
+                                                        if (!respuesta.ok) {
+                                                            throw new Error(resultado.mensaje || "No se pudo registrar el caso.");
+                                                        }
+                                                        window.alert(`Caso ${resultado.caso.folio} registrado correctamente.`);
+                                                        navigate("/casos");
+                                                    } catch (error) {
+                                                        window.alert(error.message || "No fue posible conectar con el expediente de casos.");
+                                                    }
+                                                }}
                                             >
                                                 Reportar como plagio
                                             </button>
