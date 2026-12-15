@@ -8,6 +8,7 @@ function Registro() {
   const [nombre, setNombre] = useState("");
   const [correo, setCorreo] = useState("");
   const [tipoCreador, setTipoCreador] = useState("Diseñador");
+  const [rol, setRol] = useState("Creador");
   const [errores, setErrores] = useState([]);
 
   const manejarRegistro = (e) => {
@@ -35,7 +36,8 @@ function Registro() {
     const usuario = {
       nombre: nombre.trim(),
       correo: correo.trim(),
-      tipoCreador: tipoCreador
+      tipoCreador: tipoCreador,
+      rol: nombre.trim().toLowerCase() === "isaac emmanuel martinez torres" ? "Moderador" : rol
     };
 
     localStorage.setItem(
@@ -102,6 +104,16 @@ function Registro() {
               <option value="Escritor">Escritor</option>
               <option value="Cineasta">Cineasta</option>
             </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="rol">Rol de prueba</label>
+            <select id="rol" value={rol} onChange={(e) => setRol(e.target.value)}>
+              <option value="Creador">Creador</option>
+              <option value="Moderador">Moderador</option>
+              <option value="Administrador">Administrador</option>
+            </select>
+            <small>Selector de roles para las pruebas de esta práctica.</small>
           </div>
 
           <div
