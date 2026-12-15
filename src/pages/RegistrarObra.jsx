@@ -295,7 +295,11 @@ function RegistrarObra() {
 
                         {datos.folioGenerado ? (
                             <>
+                                <div className="registro-exito" role="status" aria-live="polite">
+                                <span className="registro-exito-icono" aria-hidden="true">✓</span>
                                 <h3>¡Obra registrada correctamente!</h3>
+                                <p>El sistema guardó tu obra. Conserva este folio para consultar su registro.</p>
+                            </div>
 
                                 <p>Tu folio de registro es:</p>
 
