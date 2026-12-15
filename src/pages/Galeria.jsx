@@ -177,6 +177,16 @@ function Galeria() {
                     </select>
                 </div>
 
+                <div className="galeria-acciones-filtro">
+                    <button
+                        type="button"
+                        className="galeria-limpiar"
+                        onClick={() => { setBusqueda(""); setCategoria("Todas"); setOrden("recientes"); }}
+                        disabled={!busqueda && categoria === "Todas" && orden === "recientes"}
+                    >
+                        Limpiar filtros
+                    </button>
+                </div>
             </div>
 
             {cargando && (
@@ -199,8 +209,8 @@ function Galeria() {
 
             {!cargando && !error && obrasFiltradas.length > 0 && (
                 <>
-                    <p className="galeria-resultados" role="status">
-                        Mostrando {obrasFiltradas.length} de {obras.length} obras
+                    <p className="galeria-resultados" role="status" aria-live="polite">
+                        Mostrando <strong>{obrasFiltradas.length}</strong> de <strong>{obras.length}</strong> obras. Puedes combinar búsqueda, categoría y fecha; usa “Limpiar filtros” para comenzar de nuevo.
                     </p>
 
                     <div className="galeria-grid">
