@@ -15,6 +15,7 @@ import DetalleObra from "./pages/DetalleObra";
 import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
 import Casos from "./pages/Casos";
+import GestionUsuarios from "./pages/GestionUsuarios";
 import RutaProtegida from "./components/RutaProtegida";
 
 import "./App.css";
@@ -59,6 +60,8 @@ function App() {
               path="/casos"
               element={<Casos />}
             />
+
+            <Route path="/usuarios" element={<GestionUsuarios />} />
 
           </Route>
 
