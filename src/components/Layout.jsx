@@ -1,47 +1,49 @@
-
 import React from "react";
+import { Link, useLocation } from "react-router-dom";
 
 function Layout({ children }) {
+  const location = useLocation();
+  const usuarioRegistrado = Boolean(localStorage.getItem("registraIpUsuario"));
+
+  const rutaInicio = usuarioRegistrado ? "/dashboard" : "/";
+  const rutaRegistro = usuarioRegistrado ? "/registrar-obra" : "/";
+
   return (
     <div className="app-container">
-
-      {/*ENCABEZADO PRINCIPAL*/}
       <header className="header">
-
         <div className="header-content">
-
-          {/*IDENTIDAD DE REGISTRA-IP*/}
-          <div className="brand">
-            <div className="brand-icon">
-              R
-            </div>
-
+          <Link to={rutaInicio} className="brand" aria-label="REGISTRA-IP, ir al inicio">
+            <div className="brand-icon">R</div>
             <div className="brand-text">
               <h1>REGISTRA-IP</h1>
               <p>Plataforma de creadores</p>
             </div>
-          </div>
+          </Link>
 
-          {/*NAVEGACIÓN*/}
-          <nav className="navigation">
-            <span>Inicio</span>
-            <span>Registro</span>
+          <nav className="navigation" aria-label="Navegación principal">
+            <Link
+              to={rutaInicio}
+              className={location.pathname === "/" || location.pathname === "/dashboard" ? "nav-link nav-link-activo" : "nav-link"}
+            >
+              Inicio
+            </Link>
+            <Link
+              to={rutaRegistro}
+              className={location.pathname === "/registrar-obra" ? "nav-link nav-link-activo" : "nav-link"}
+            >
+              Registro
+            </Link>
           </nav>
-
         </div>
-
       </header>
 
-      {/*CONTENIDO DE LAS PÁGINAS*/}
       <main className="main-content">
         {children}
       </main>
 
-      {/*PIE DE PÁGINA*/}
       <footer className="footer">
         <p>REGISTRA-IP © 2026 | Todos los derechos reservados.</p>
       </footer>
-
     </div>
   );
 }
