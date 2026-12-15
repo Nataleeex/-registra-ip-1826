@@ -23,6 +23,7 @@ function Casos() {
     const usuario = JSON.parse(localStorage.getItem("registraIpUsuario") || "null");
     const rol = usuario?.rol || "Creador";
     const puedeGestionar = rol === "Moderador" || rol === "Administrador";
+    const correoUsuario = usuario?.correo || "";
     const [casos, setCasos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
@@ -33,13 +34,13 @@ function Casos() {
             const respuesta = await fetch("http://localhost:4000/casos");
             const datos = await respuesta.json();
             if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron consultar los casos.");
-            setCasos(Array.isArray(datos) ? (puedeGestionar ? datos : datos.filter(caso => caso.correoCreador === usuario?.correo)) : []);
+            setCasos(Array.isArray(datos) ? (puedeGestionar ? datos : datos.filter(caso => caso.correoCreador === correoUsuario)) : []);
         } catch (err) {
             setError(err.message || "No fue posible conectar con el servidor.");
         } finally {
             setCargando(false);
         }
-    }, []);
+    }, [puedeGestionar, correoUsuario]);
 
     useEffect(() => {
         consultarCasos();
