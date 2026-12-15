@@ -1,0 +1,12 @@
+.centro-notificaciones { margin: 22px 0; padding: 18px; border: 1px solid #e7dfe2; border-radius: 12px; background: #fff; text-align: left; }
+.centro-notificaciones-cabecera { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.centro-notificaciones-cabecera h3 { margin: 0; color: #64172d; }
+.notificaciones-contador { display: inline-flex; min-width: 28px; height: 28px; align-items: center; justify-content: center; border-radius: 50%; background: #64172d; color: #fff; font-weight: 700; }
+.notificaciones-lista { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.notificaciones-lista li { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 12px; border-radius: 8px; background: #f8f5f6; }
+.notificaciones-lista li p { margin: 5px 0; }
+.notificaciones-lista li small { color: #777; }
+.notificaciones-lista li button { min-height: 40px; border: 0; border-radius: 7px; padding: 8px 12px; background: #64172d; color: white; cursor: pointer; }
+.notificacion-leida { opacity: .7; }
+.casos-permiso { display: inline-block; padding: 8px 12px; border-radius: 8px; background: #f3edf0; color: #64172d; font-size: 13px; }
+@media (max-width: 600px) { .notificaciones-lista li { align-items: flex-start; flex-direction: column; } }
