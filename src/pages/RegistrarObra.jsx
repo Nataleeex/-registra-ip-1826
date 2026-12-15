@@ -89,6 +89,8 @@ function RegistrarObra() {
             formulario.append("categoria", datos.categoria);
             formulario.append("descripcion", datos.descripcion);
             formulario.append("autor", datos.autor);
+            const usuarioActual = JSON.parse(localStorage.getItem("registraIpUsuario") || "null");
+            formulario.append("correoAutor", usuarioActual?.correo || "");
 
             // Enviar los datos al servidor
             const respuesta = await fetch(
