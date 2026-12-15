@@ -20,6 +20,9 @@ function tiempoEnEstado(caso) {
 
 function Casos() {
     const navigate = useNavigate();
+    const usuario = JSON.parse(localStorage.getItem("registraIpUsuario") || "null");
+    const rol = usuario?.rol || "Creador";
+    const puedeGestionar = rol === "Moderador" || rol === "Administrador";
     const [casos, setCasos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState("");
@@ -55,7 +58,7 @@ function Casos() {
                 `http://localhost:4000/casos/${encodeURIComponent(draggableId)}/estado`,
                 {
                     method: "PATCH",
-                    headers: { "Content-Type": "application/json" },
+                    headers: { "Content-Type": "application/json", "x-rol": rol },
                     body: JSON.stringify({ estado: estadoNuevo })
                 }
             );
@@ -84,6 +87,7 @@ function Casos() {
                 <span>REGISTRA-IP · PRÁCTICA 07</span>
                 <h1>Expedientes de casos</h1>
                 <p>Da seguimiento a los reportes de posibles coincidencias entre obras.</p>
+                <p className="casos-permiso">Sesión: {usuario?.nombre || "Usuario"} · Rol: <strong>{rol}</strong>{!puedeGestionar && " · Modo de solo lectura"}</p>
             </header>
 
             {error && <div className="casos-error" role="alert">{error}</div>}
@@ -107,7 +111,7 @@ function Casos() {
                                             {...provided.droppableProps}
                                         >
                                             {casosColumna.map((caso, index) => (
-                                                <Draggable key={caso.folio} draggableId={caso.folio} index={index}>
+                                                <Draggable key={caso.folio} draggableId={caso.folio} index={index} isDragDisabled={!puedeGestionar}>
                                                     {(dragProvided, dragSnapshot) => (
                                                         <article
                                                             className={`caso-tarjeta ${dragSnapshot.isDragging ? "caso-tarjeta-arrastrando" : ""}`}
