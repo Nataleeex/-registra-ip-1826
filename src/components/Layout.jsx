@@ -3,7 +3,9 @@ import { Link, useLocation } from "react-router-dom";
 
 function Layout({ children }) {
   const location = useLocation();
-  const usuarioRegistrado = Boolean(localStorage.getItem("registraIpUsuario"));
+  const usuario = JSON.parse(localStorage.getItem("registraIpUsuario") || "null");
+  const usuarioRegistrado = Boolean(usuario);
+  const rol = usuario?.rol || "Creador";
 
   const rutaInicio = usuarioRegistrado ? "/dashboard" : "/";
   const rutaRegistro = usuarioRegistrado ? "/registrar-obra" : "/";
@@ -36,10 +38,25 @@ function Layout({ children }) {
 
             {usuarioRegistrado && (
               <Link
+                to="/casos"
+                className={location.pathname === "/casos" ? "nav-link nav-link-activo" : "nav-link"}
+              >
+                Casos
+              </Link>
+            )}
+
+            {usuarioRegistrado && (
+              <Link
                 to="/galeria"
                 className={location.pathname === "/galeria" ? "nav-link nav-link-activo" : "nav-link"}
               >
                 Galería
+              </Link>
+            )}
+
+            {rol === "Administrador" && (
+              <Link to="/usuarios" className={location.pathname === "/usuarios" ? "nav-link nav-link-activo" : "nav-link"}>
+                Gestionar usuarios
               </Link>
             )}
           </nav>
