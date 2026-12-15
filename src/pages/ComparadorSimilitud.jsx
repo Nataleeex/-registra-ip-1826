@@ -18,7 +18,7 @@ function ComparadorSimilitud() {
                 setError("");
 
                 const respuesta = await fetch(
-                    `http://localhost:4000/obras/${encodeURIComponent(folio)}/similares`
+                    `https://registra-ip-server-1826.onrender.com/obras/${encodeURIComponent(folio)}/similares`
                 );
 
                 const resultado = await respuesta.json();
@@ -186,7 +186,7 @@ function ComparadorSimilitud() {
                                                 type="button"
                                                 onClick={async () => {
                                                     try {
-                                                        const respuesta = await fetch("http://localhost:4000/casos", {
+                                                        const respuesta = await fetch("https://registra-ip-server-1826.onrender.com/casos", {
                                                             method: "POST",
                                                             headers: { "Content-Type": "application/json" },
                                                             body: JSON.stringify({
