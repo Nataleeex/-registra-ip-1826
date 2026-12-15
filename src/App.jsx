@@ -14,6 +14,7 @@ import RegistrarObra from "./pages/RegistrarObra";
 import DetalleObra from "./pages/DetalleObra";
 import Galeria from "./pages/Galeria";
 import ComparadorSimilitud from "./pages/ComparadorSimilitud";
+import Casos from "./pages/Casos";
 import RutaProtegida from "./components/RutaProtegida";
 
 import "./App.css";
@@ -52,6 +53,11 @@ function App() {
             <Route
               path="/comparador-similitud/:folio"
               element={<ComparadorSimilitud />}
+            />
+
+            <Route
+              path="/casos"
+              element={<Casos />}
             />
 
           </Route>
