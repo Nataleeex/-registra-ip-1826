@@ -180,7 +180,9 @@ function ComparadorSimilitud() {
                                                             body: JSON.stringify({
                                                                 folioObraOriginal: obraOriginal.folio,
                                                                 folioObraSospechosa: obra.folio,
-                                                                porcentajeSimilitud: obra.similitud
+                                                                porcentajeSimilitud: obra.similitud,
+                                                                correoUsuario: JSON.parse(localStorage.getItem("registraIpUsuario") || "null")?.correo || "",
+                                                                nombreUsuario: JSON.parse(localStorage.getItem("registraIpUsuario") || "null")?.nombre || ""
                                                             })
                                                         });
                                                         const resultado = await respuesta.json();
