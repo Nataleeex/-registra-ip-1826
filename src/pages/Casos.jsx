@@ -31,7 +31,7 @@ function Casos() {
     const consultarCasos = useCallback(async () => {
         try {
             setError("");
-            const respuesta = await fetch("http://localhost:4000/casos");
+            const respuesta = await fetch("https://registra-ip-server-1826.onrender.com/casos");
             const datos = await respuesta.json();
             if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron consultar los casos.");
             setCasos(Array.isArray(datos) ? (puedeGestionar ? datos : datos.filter(caso => caso.correoCreador === correoUsuario)) : []);
@@ -56,7 +56,7 @@ function Casos() {
         const estadoNuevo = destination.droppableId;
         try {
             const respuesta = await fetch(
-                `http://localhost:4000/casos/${encodeURIComponent(draggableId)}/estado`,
+                `https://registra-ip-server-1826.onrender.com/casos/${encodeURIComponent(draggableId)}/estado`,
                 {
                     method: "PATCH",
                     headers: { "Content-Type": "application/json", "x-rol": rol },
