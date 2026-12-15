@@ -33,7 +33,7 @@ function Casos() {
             const respuesta = await fetch("http://localhost:4000/casos");
             const datos = await respuesta.json();
             if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron consultar los casos.");
-            setCasos(Array.isArray(datos) ? datos : []);
+            setCasos(Array.isArray(datos) ? (puedeGestionar ? datos : datos.filter(caso => caso.correoCreador === usuario?.correo)) : []);
         } catch (err) {
             setError(err.message || "No fue posible conectar con el servidor.");
         } finally {
