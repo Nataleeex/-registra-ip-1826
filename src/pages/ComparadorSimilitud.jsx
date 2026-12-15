@@ -109,6 +109,16 @@ function ComparadorSimilitud() {
                 </p>
             </header>
 
+            <div className="comparador-guia" role="note">
+                <h2>¿Cómo interpretar el porcentaje?</h2>
+                <p>El porcentaje indica la proporción de palabras compartidas entre los títulos y las descripciones analizadas. Es una referencia automática, no una prueba definitiva de plagio.</p>
+                <ul>
+                    <li><strong>0–39%:</strong> coincidencia baja.</li>
+                    <li><strong>40–70%:</strong> coincidencia moderada.</li>
+                    <li><strong>Más de 70%:</strong> coincidencia alta; puedes solicitar una revisión mediante un reporte.</li>
+                </ul>
+            </div>
+
             {obraOriginal && (
                 <div className="comparador-resultados">
                     <div className="comparador-resumen">
@@ -141,6 +151,7 @@ function ComparadorSimilitud() {
                                             {obra.similitud}%
                                         </div>
                                         <span>de similitud</span>
+                                        <span className="comparador-ayuda-porcentaje">Comparación automática de texto</span>
                                         <div
                                             className="similitud-barra"
                                             role="progressbar"
@@ -171,6 +182,7 @@ function ComparadorSimilitud() {
                                         {obra.similitud > 70 && (
                                             <button
                                                 className="comparador-reporte"
+                                                aria-label={`Reportar posible plagio entre ${obraOriginal.titulo} y ${obra.titulo}`}
                                                 type="button"
                                                 onClick={async () => {
                                                     try {
