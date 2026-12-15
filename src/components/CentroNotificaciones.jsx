@@ -8,7 +8,7 @@ function CentroNotificaciones({ correo }) {
   const consultar = useCallback(async () => {
     if (!correo) return;
     try {
-      const respuesta = await fetch("http://localhost:4000/notificaciones?correo=" + encodeURIComponent(correo));
+      const respuesta = await fetch("https://registra-ip-server-1826.onrender.com/notificaciones?correo=" + encodeURIComponent(correo));
       const datos = await respuesta.json();
       if (!respuesta.ok) throw new Error(datos.mensaje || "No se pudieron consultar las notificaciones.");
       setNotificaciones(Array.isArray(datos) ? datos : []);
@@ -24,7 +24,7 @@ function CentroNotificaciones({ correo }) {
 
   const marcarLeida = async (id) => {
     try {
-      const respuesta = await fetch("http://localhost:4000/notificaciones/" + encodeURIComponent(id) + "/leida", {
+      const respuesta = await fetch("https://registra-ip-server-1826.onrender.com/notificaciones/" + encodeURIComponent(id) + "/leida", {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ correo })
