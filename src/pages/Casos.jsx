@@ -90,7 +90,7 @@ function Casos() {
 
             <DragDropContext onDragEnd={alArrastrarTerminar}>
                 <section className="casos-tablero">
-                    {ESTADOS.map((estado, indice) => {
+                    {ESTADOS.map((estado) => {
                         const casosColumna = casos.filter(caso => caso.estado === estado);
                         return (
                             <div className="casos-columna" key={estado}>
@@ -145,7 +145,6 @@ function Casos() {
             <button className="casos-recargar" type="button" onClick={consultarCasos}>
                 Actualizar tablero
             </button>
-            {indice => indice}
         </main>
     );
 }
