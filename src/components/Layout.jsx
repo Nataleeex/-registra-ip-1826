@@ -33,6 +33,15 @@ function Layout({ children }) {
             >
               Registro
             </Link>
+
+            {usuarioRegistrado && (
+              <Link
+                to="/galeria"
+                className={location.pathname === "/galeria" ? "nav-link nav-link-activo" : "nav-link"}
+              >
+                Galería
+              </Link>
+            )}
           </nav>
         </div>
       </header>
