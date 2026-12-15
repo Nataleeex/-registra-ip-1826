@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import CentroNotificaciones from "../components/CentroNotificaciones";
 
 function Dashboard() {
   const navigate = useNavigate();
@@ -63,7 +64,13 @@ function Dashboard() {
           <p>
             <strong>Tipo de creador:</strong> {usuario.tipoCreador}
           </p>
+          <p><strong>Rol del sistema:</strong> {usuario.rol || "Creador"}
+          </p>
         </div>
+
+        <hr />
+
+        <CentroNotificaciones correo={usuario.correo} />
 
         <hr />
 
