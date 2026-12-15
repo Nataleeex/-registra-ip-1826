@@ -40,6 +40,11 @@ function Registro() {
       rol: nombre.trim().toLowerCase() === "isaac emmanuel martinez torres" ? "Moderador" : rol
     };
 
+    const usuariosGuardados = JSON.parse(localStorage.getItem("registraIpUsuarios") || "[]");
+    const usuariosActualizados = usuariosGuardados.filter(item => item.correo.toLowerCase() !== usuario.correo.toLowerCase());
+    usuariosActualizados.push(usuario);
+    localStorage.setItem("registraIpUsuarios", JSON.stringify(usuariosActualizados));
+
     localStorage.setItem(
       "registraIpUsuario",
       JSON.stringify(usuario)
