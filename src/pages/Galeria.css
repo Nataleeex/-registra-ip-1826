@@ -200,3 +200,12 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* Acciones de filtros - Practica 09 */
+.galeria-acciones-filtro { display: flex; justify-content: flex-end; align-items: end; }
+.galeria-limpiar { min-height: 44px; padding: 10px 16px; border: 1px solid var(--color-primary); border-radius: 8px; background: #fff; color: var(--color-primary); font-weight: 700; cursor: pointer; }
+.galeria-limpiar:hover:not(:disabled) { background: var(--color-primary-light); }
+.galeria-limpiar:disabled { opacity: .45; cursor: not-allowed; }
+.galeria-limpiar:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
+@media (max-width: 800px) { .galeria-acciones-filtro { grid-column: 1 / -1; } }
