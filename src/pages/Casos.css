@@ -1,0 +1,168 @@
+.casos-contenedor {
+    width: min(1180px, 94%);
+    margin: 35px auto 60px;
+    color: #333;
+}
+
+.casos-volver {
+    border: 0;
+    background: transparent;
+    color: #64172d;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 18px;
+}
+
+.casos-encabezado {
+    text-align: center;
+    margin: 12px 0 30px;
+}
+
+.casos-encabezado span {
+    color: #7b3448;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.casos-encabezado h1 {
+    color: #64172d;
+    margin: 8px 0;
+}
+
+.casos-encabezado p {
+    color: #666;
+}
+
+.casos-tablero {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    align-items: start;
+}
+
+.casos-columna {
+    min-width: 0;
+    background: #f7f5f6;
+    border: 1px solid #e5dfe2;
+    border-radius: 12px;
+    padding: 14px;
+}
+
+.casos-columna-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    padding: 2px 2px 12px;
+}
+
+.casos-columna-titulo h2 {
+    color: #64172d;
+    font-size: 17px;
+    margin: 0;
+}
+
+.casos-columna-titulo span {
+    background: #eadde2;
+    color: #64172d;
+    border-radius: 20px;
+    padding: 3px 10px;
+    font-weight: 700;
+}
+
+.casos-lista {
+    min-height: 230px;
+    border-radius: 9px;
+    padding: 7px;
+    background: #eee9eb;
+    transition: background .2s ease;
+}
+
+.casos-lista-activa {
+    background: #e4d2d9;
+}
+
+.caso-tarjeta {
+    background: #fff;
+    border: 1px solid #e1d9dd;
+    border-left: 4px solid #64172d;
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 10px;
+    box-shadow: 0 2px 7px rgba(40, 20, 28, .07);
+    cursor: grab;
+}
+
+.caso-tarjeta:active {
+    cursor: grabbing;
+}
+
+.caso-tarjeta-arrastrando {
+    box-shadow: 0 8px 20px rgba(40, 20, 28, .18);
+}
+
+.caso-tarjeta-cabecera {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    color: #64172d;
+    margin-bottom: 10px;
+}
+
+.caso-tarjeta p {
+    font-size: 13px;
+    margin: 7px 0;
+    overflow-wrap: anywhere;
+}
+
+.caso-tiempo {
+    color: #76515e;
+    font-weight: 700;
+}
+
+.caso-tarjeta small {
+    color: #777;
+    font-size: 11px;
+}
+
+.casos-vacio {
+    color: #81777b;
+    text-align: center;
+    font-size: 13px;
+    padding: 30px 8px;
+}
+
+.casos-error {
+    background: #fde8e8;
+    color: #a51d1d;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 18px;
+}
+
+.casos-recargar {
+    display: block;
+    margin: 24px auto 0;
+    border: 0;
+    border-radius: 8px;
+    background: #64172d;
+    color: white;
+    padding: 11px 20px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.casos-recargar:hover {
+    background: #4d1022;
+}
+
+@media (max-width: 850px) {
+    .casos-tablero {
+        grid-template-columns: 1fr;
+    }
+
+    .casos-lista {
+        min-height: 130px;
+    }
+}
